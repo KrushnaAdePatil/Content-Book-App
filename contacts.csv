@@ -1,0 +1,61 @@
+id,first_name,last_name,phone,email,address,area,city,state,pincode,country,category,favorite,created_on
+C001,Pooja,Joshi,+91 8362950628,pooja.joshi@gmail.com,"Flat 45, Om Heights",Kothrud,Pune,Maharashtra,411038,India,College,Yes,2026-08-28
+C002,Aarav,Kulkarni,+91 7642621108,aarav.kulkarni@proton.me,"280, MG Road",Baner,Pune,Maharashtra,411045,India,Friends,No,2026-03-06
+C003,Priya,More,+91 6914763202,priya.more21@rediffmail.com,"House No. 111, Ganesh Colony",Indiranagar,Bengaluru,Karnataka,560038,India,Family,Yes,2025-12-11
+C004,Nikhil,Joshi,+91 8748245888,nikhil.joshi@rediffmail.com,"Plot 41, Sai Park",Hadapsar,Pune,Maharashtra,411028,India,Work,No,2026-07-20
+C005,Priya,Shinde,+91 6149203558,priya.shinde@outlook.com,"B-120, Green Valley Society",Koregaon Park,Pune,Maharashtra,411001,India,College,No,2025-04-14
+C006,Yash,Bhosale,+91 8481469012,yash.bhosale27@outlook.com,"332, MG Road",Viman Nagar,Pune,Maharashtra,411014,India,Emergency,No,2025-03-15
+C007,Isha,Jadhav,+91 9507437181,isha.jadhav35@proton.me,"29, Laxmi Apartments",Viman Nagar,Pune,Maharashtra,411014,India,Family,No,2025-08-23
+C008,Nikhil,More,+91 7709004943,nikhil.more@yahoo.com,"Plot 330, Sai Park",Hinjewadi,Pune,Maharashtra,411057,India,Friends,No,2026-04-15
+C009,Arjun,Jadhav,+91 8902099969,arjun.jadhav@proton.me,"House No. 71, Ganesh Colony",Koregaon Park,Pune,Maharashtra,411001,India,College,Yes,2026-06-06
+C010,Shruti,Deshmukh,+91 6264112119,shruti.deshmukh@rediffmail.com,"Plot 196, Sai Park",Satellite,Ahmedabad,Gujarat,380015,India,College,No,2026-09-03
+C011,Isha,Patil,+91 6831980933,isha.patil@outlook.com,"Plot 81, Sai Park",Sadar Bazar,Satara,Maharashtra,415001,India,Family,No,2026-04-10
+C012,Diya,Gupta,+91 6771410971,diya.gupta39@proton.me,"House No. 192, Ganesh Colony",Dadar,Mumbai,Maharashtra,400014,India,Emergency,Yes,2025-06-15
+C013,Sneha,Kale,+91 6220117054,,"Flat 41, Om Heights",Andheri West,Mumbai,Maharashtra,400053,India,Service,No,2025-03-29
+C014,Tanvi,Kulkarni,+91 7237859287,tanvi.kulkarni@proton.me,"Flat 311, Om Heights",Indiranagar,Bengaluru,Karnataka,560038,India,Friends,No,2026-03-10
+C015,Riya,Pawar,+91 8570406376,riya.pawar@gmail.com,"Flat 174, Shivaji Residency",Pimpri,Pimpri-Chinchwad,Maharashtra,411018,India,Emergency,No,2025-01-22
+C016,Priya,Jadhav,+91 6860038427,,"Flat 170, Shivaji Residency",Kothrud,Pune,Maharashtra,411038,India,Emergency,No,2025-03-14
+C017,Amit,Iyer,+91 7876693898,amit.iyer74@rediffmail.com,"Plot 209, Sai Park",Baner,Pune,Maharashtra,411045,India,Family,Yes,2025-07-14
+C018,Neha,Gaikwad,+91 9541417711,neha.gaikwad60@gmail.com,"51, MG Road",Hadapsar,Pune,Maharashtra,411028,India,College,No,2025-03-04
+C019,Meera,Joshi,+91 7304235259,meera.joshi@yahoo.com,"237, Laxmi Apartments",Baner,Pune,Maharashtra,411045,India,Family,No,2025-09-13
+C020,Meera,Verma,+91 6800235246,meera.verma@gmail.com,"B-122, Green Valley Society",Hinjewadi,Pune,Maharashtra,411057,India,College,No,2025-06-20
+C021,Ananya,Shinde,+91 9162959284,ananya.shinde@gmail.com,"233, Laxmi Apartments",Satellite,Ahmedabad,Gujarat,380015,India,College,No,2025-10-20
+C022,Arjun,Shinde,+91 7162795957,,"30, Laxmi Apartments",Wakad,Pune,Maharashtra,411057,India,Emergency,No,2025-02-21
+C023,Diya,Nair,+91 6645276696,diya.nair@gmail.com,"121, MG Road",Viman Nagar,Pune,Maharashtra,411014,India,Family,No,2026-02-18
+C024,Priya,Desai,+91 6550139320,priya.desai85@proton.me,"105, Laxmi Apartments",Kothrud,Pune,Maharashtra,411038,India,Service,No,2026-11-17
+C025,Rahul,More,+91 7821221887,rahul.more@rediffmail.com,"B-38, Green Valley Society",Pimpri,Pimpri-Chinchwad,Maharashtra,411018,India,College,Yes,2025-01-10
+C026,Aditya,Verma,+91 8242224154,aditya.verma@yahoo.com,"House No. 225, Ganesh Colony",Baner,Pune,Maharashtra,411045,India,Service,No,2026-07-11
+C027,Sneha,Nair,+91 8812308209,sneha.nair@outlook.com,"Flat 284, Shivaji Residency",Kothrud,Pune,Maharashtra,411038,India,Work,No,2025-06-09
+C028,Sneha,Shinde,+91 8318610946,sneha.shinde88@outlook.com,"27, Laxmi Apartments",Koregaon Park,Pune,Maharashtra,411001,India,Service,No,2025-04-05
+C029,Tanvi,More,+91 6458153605,tanvi.more@outlook.com,"Plot 283, Sai Park",Kothrud,Pune,Maharashtra,411038,India,Emergency,Yes,2026-03-14
+C030,Sai,Kulkarni,+91 7685823118,sai.kulkarni@proton.me,"Plot 66, Sai Park",Salt Lake,Kolkata,West Bengal,700091,India,Work,No,2025-02-12
+C031,Sakshi,Deshmukh,+91 8325567963,sakshi.deshmukh@gmail.com,"Flat 209, Om Heights",Salt Lake,Kolkata,West Bengal,700091,India,Service,No,2026-09-28
+C032,Rutuja,Jadhav,+91 7958872154,rutuja.jadhav@gmail.com,"211, Laxmi Apartments",Satellite,Ahmedabad,Gujarat,380015,India,Service,No,2026-11-17
+C033,Amit,Gupta,+91 6510751046,amit.gupta@yahoo.com,"Plot 180, Sai Park",Indiranagar,Bengaluru,Karnataka,560038,India,Friends,No,2025-11-09
+C034,Aarav,Shinde,+91 8399147754,aarav.shinde@outlook.com,"Plot 348, Sai Park",Pimpri,Pimpri-Chinchwad,Maharashtra,411018,India,Work,Yes,2026-07-04
+C035,Sai,More,+91 8141078352,sai.more14@rediffmail.com,"B-161, Green Valley Society",Viman Nagar,Pune,Maharashtra,411014,India,Emergency,Yes,2026-03-23
+C036,Nikhil,Singh,+91 8147659674,nikhil.singh@gmail.com,"B-276, Green Valley Society",Baner,Pune,Maharashtra,411045,India,Friends,No,2026-11-18
+C037,Siddharth,Kulkarni,+91 8769108025,siddharth.kulkarni41@gmail.com,"260, Laxmi Apartments",Sadar Bazar,Satara,Maharashtra,415001,India,Service,No,2025-11-13
+C038,Omkar,Chavan,+91 8695295870,omkar.chavan@rediffmail.com,"Plot 347, Sai Park",Koregaon Park,Pune,Maharashtra,411001,India,Emergency,No,2025-06-28
+C039,Nikhil,Verma,+91 6426283245,nikhil.verma@rediffmail.com,"Flat 336, Om Heights",Satellite,Ahmedabad,Gujarat,380015,India,College,No,2025-11-26
+C040,Yash,Shinde,+91 9952266893,yash.shinde@gmail.com,"325, MG Road",Dadar,Mumbai,Maharashtra,400014,India,Work,Yes,2026-09-27
+C041,Tanvi,Jadhav,+91 8341206079,,"Plot 313, Sai Park",Sadar Bazar,Satara,Maharashtra,415001,India,College,No,2025-03-16
+C042,Sakshi,Singh,+91 9630833445,sakshi.singh@yahoo.com,"Flat 55, Shivaji Residency",Baner,Pune,Maharashtra,411045,India,Friends,No,2026-03-12
+C043,Meera,Nair,+91 6698509918,meera.nair@rediffmail.com,"Plot 342, Sai Park",Andheri West,Mumbai,Maharashtra,400053,India,Emergency,No,2026-06-28
+C044,Shruti,Mehta,+91 9991816852,shruti.mehta@yahoo.com,"Plot 231, Sai Park",Gangapur Road,Nashik,Maharashtra,422013,India,Friends,No,2025-09-23
+C045,Shruti,Nair,+91 7394846763,shruti.nair@outlook.com,"164, Laxmi Apartments",Andheri West,Mumbai,Maharashtra,400053,India,Family,No,2026-07-08
+C046,Nikhil,Sharma,+91 7168965204,nikhil.sharma@outlook.com,"Plot 32, Sai Park",Koregaon Park,Pune,Maharashtra,411001,India,College,No,2025-07-31
+C047,Riya,Patil,+91 9612153089,riya.patil@outlook.com,"B-215, Green Valley Society",Satellite,Ahmedabad,Gujarat,380015,India,Service,No,2026-07-06
+C048,Ananya,Jadhav,+91 9621454127,ananya.jadhav@outlook.com,"B-208, Green Valley Society",Wakad,Pune,Maharashtra,411057,India,College,No,2025-06-19
+C049,Sneha,Verma,+91 9735540030,,"Plot 70, Sai Park",Kothrud,Pune,Maharashtra,411038,India,Friends,Yes,2026-04-18
+C050,Amit,Chavan,+91 7588229686,amit.chavan@rediffmail.com,"B-216, Green Valley Society",Hadapsar,Pune,Maharashtra,411028,India,Family,No,2025-09-16
+C051,Aarav,Verma,+91 8340756713,aarav.verma@gmail.com,"House No. 103, Ganesh Colony",Kothrud,Pune,Maharashtra,411038,India,Emergency,No,2025-01-21
+C052,Rahul,Sharma,+91 6705557720,rahul.sharma@outlook.com,"House No. 311, Ganesh Colony",Andheri West,Mumbai,Maharashtra,400053,India,Service,Yes,2026-09-14
+C053,Shruti,Gupta,+91 6721358005,shruti.gupta@proton.me,"Plot 204, Sai Park",Wakad,Pune,Maharashtra,411057,India,Family,No,2025-07-23
+C054,Sai,Pawar,+91 6954942461,sai.pawar@outlook.com,"190, MG Road",Satellite,Ahmedabad,Gujarat,380015,India,Emergency,No,2025-03-12
+C055,Aarav,Gaikwad,+91 9213321496,aarav.gaikwad@rediffmail.com,"Plot 91, Sai Park",Satellite,Ahmedabad,Gujarat,380015,India,Service,No,2026-06-19
+C056,Shruti,Iyer,+91 9986625773,shruti.iyer94@outlook.com,"House No. 45, Ganesh Colony",Andheri West,Mumbai,Maharashtra,400053,India,College,No,2025-10-13
+C057,Neha,Chavan,+91 6630757561,neha.chavan@rediffmail.com,"B-133, Green Valley Society",Hadapsar,Pune,Maharashtra,411028,India,Work,No,2025-12-15
+C058,Diya,Shinde,+91 7873174285,diya.shinde@proton.me,"244, MG Road",Hinjewadi,Pune,Maharashtra,411057,India,Service,No,2026-10-24
+C059,Yash,Patil,+91 8337937327,yash.patil52@yahoo.com,"Flat 189, Om Heights",Hinjewadi,Pune,Maharashtra,411057,India,Emergency,No,2026-04-30
+C060,Siddharth,Verma,+91 8854684750,siddharth.verma@outlook.com,"Flat 99, Shivaji Residency",Hadapsar,Pune,Maharashtra,411028,India,Family,No,2025-11-20
