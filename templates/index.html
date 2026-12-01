@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Directory - Professional Contact Management</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Top App Navigation -->
+  <header class="app-topbar">
+    <div class="topbar-container">
+      <div class="brand-section">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Contact Directory</h1>
+          <span class="brand-subtitle">Digital Contact Management System</span>
+        </div>
+      </div>
+
+      <!-- Prominent Search Bar in Center -->
+      <div class="search-section">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Search contacts by name, phone, city, or area... (press '/' to focus)" 
+            autocomplete="off"
+          >
+          <button id="clearSearchBtn" class="clear-search-btn" title="Clear search" style="display:none;">✕</button>
+          <span class="search-shortcut">/</span>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="topbar-actions">
+        <div class="dropdown">
+          <button class="btn btn-outline dropdown-trigger" id="exportBtn" title="Export Contacts">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Export
+          </button>
+          <div class="dropdown-menu" id="exportMenu">
+            <a href="/api/export?format=csv" class="dropdown-item" download="contacts.csv">
+              <span>Export as CSV</span>
+              <span class="badge">Excel</span>
+            </a>
+            <a href="/api/export?format=json" class="dropdown-item" download="contacts.json">
+              <span>Export as JSON</span>
+              <span class="badge">JSON</span>
+            </a>
+          </div>
+        </div>
+
+        <button class="btn btn-outline" id="openImportBtn" title="Import Contacts">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+          </svg>
+          Import
+        </button>
+
+        <button class="btn btn-primary" id="openAddModalBtn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Contact
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Body -->
+  <div class="app-body-container">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar-panel">
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Views</div>
+        <ul class="sidebar-nav">
+          <li>
+            <button class="nav-item active" data-view-type="all">
+              <span class="nav-icon">👥</span>
+              <span class="nav-label">All Contacts</span>
+              <span class="nav-count" id="countAll">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view-type="favorites">
+              <span class="nav-icon">⭐</span>
+              <span class="nav-label">Favorites</span>
+              <span class="nav-count" id="countFavorites">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Categories</div>
+        <ul class="sidebar-nav" id="categoryNav">
+          {% for cat in categories %}
+          <li>
+            <button class="nav-item" data-category="{{ cat }}">
+              <span class="cat-dot cat-dot-{{ cat.lower() }}"></span>
+              <span class="nav-label">{{ cat }}</span>
+              <span class="nav-count" id="countCat_{{ cat }}">0</span>
+            </button>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Filter by City</div>
+        <div class="city-chips-wrap" id="cityChips">
+          <button class="city-chip active" data-city="all">All Cities</button>
+          {% for c in cities %}
+          <button class="city-chip" data-city="{{ c }}">{{ c }}</button>
+          {% endfor %}
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Content Panel -->
+    <main class="content-panel">
+      <!-- Alphabetical Jump Strip -->
+      <div class="alphabet-bar" id="alphabetBar" aria-label="Alphabetical jump filter">
+        <button class="alpha-btn active" data-letter="ALL">ALL</button>
+        <button class="alpha-btn" data-letter="A">A</button>
+        <button class="alpha-btn" data-letter="B">B</button>
+        <button class="alpha-btn" data-letter="C">C</button>
+        <button class="alpha-btn" data-letter="D">D</button>
+        <button class="alpha-btn" data-letter="E">E</button>
+        <button class="alpha-btn" data-letter="F">F</button>
+        <button class="alpha-btn" data-letter="G">G</button>
+        <button class="alpha-btn" data-letter="H">H</button>
+        <button class="alpha-btn" data-letter="I">I</button>
+        <button class="alpha-btn" data-letter="J">J</button>
+        <button class="alpha-btn" data-letter="K">K</button>
+        <button class="alpha-btn" data-letter="L">L</button>
+        <button class="alpha-btn" data-letter="M">M</button>
+        <button class="alpha-btn" data-letter="N">N</button>
+        <button class="alpha-btn" data-letter="O">O</button>
+        <button class="alpha-btn" data-letter="P">P</button>
+        <button class="alpha-btn" data-letter="Q">Q</button>
+        <button class="alpha-btn" data-letter="R">R</button>
+        <button class="alpha-btn" data-letter="S">S</button>
+        <button class="alpha-btn" data-letter="T">T</button>
+        <button class="alpha-btn" data-letter="U">U</button>
+        <button class="alpha-btn" data-letter="V">V</button>
+        <button class="alpha-btn" data-letter="W">W</button>
+        <button class="alpha-btn" data-letter="X">X</button>
+        <button class="alpha-btn" data-letter="Y">Y</button>
+        <button class="alpha-btn" data-letter="Z">Z</button>
+      </div>
+
+      <!-- Action & View Controls Bar -->
+      <div class="controls-bar">
+        <div class="controls-left">
+          <span id="resultsCountSummary" class="status-summary">Loading contacts...</span>
+          <span id="activeFilterBadge" class="filter-indicator-badge" style="display:none;"></span>
+        </div>
+
+        <div class="controls-right">
+          <!-- Sort Selector -->
+          <div class="sort-selector-wrap">
+            <label for="sortSelect">Sort by:</label>
+            <select id="sortSelect" class="form-select">
+              <option value="name_asc">Name (A → Z)</option>
+              <option value="name_desc">Name (Z → A)</option>
+              <option value="city_asc">City (A → Z)</option>
+              <option value="created_at_desc">Recently Added</option>
+            </select>
+          </div>
+
+          <!-- View Mode Toggle (Table / Cards) -->
+          <div class="view-switch-group" role="group" aria-label="View format">
+            <button class="view-switch-btn active" id="viewTableBtn" title="Table View">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+              <span>Table</span>
+            </button>
+            <button class="view-switch-btn" id="viewCardsBtn" title="Cards View">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Cards</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Directory Table View (Default) -->
+      <div id="tableContainer" class="directory-table-card">
+        <table class="directory-table">
+          <thead>
+            <tr>
+              <th class="col-fav">★</th>
+              <th class="col-name">Name</th>
+              <th class="col-phone">Phone</th>
+              <th class="col-email">Email</th>
+              <th class="col-location">Location</th>
+              <th class="col-category">Category</th>
+              <th class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="directoryTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Alternative Card Grid View -->
+      <div id="cardsGridContainer" class="cards-grid" style="display:none;"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state-panel" style="display:none;">
+        <div class="empty-icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <h3 id="emptyTitle">No contacts found</h3>
+        <p id="emptySubtitle">Try adjusting your search query, clearing filters, or create a new contact entry.</p>
+        <button class="btn btn-primary" id="emptyAddBtn">Add New Contact</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Slide-Over Drawer: Contact Profile Dossier -->
+  <div id="profileDrawer" class="drawer-overlay" style="display:none;">
+    <div class="drawer-backdrop" id="closeDrawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-title-row">
+          <span class="drawer-badge" id="drawerContactId">C001</span>
+          <button class="drawer-close-btn" id="closeDrawerBtn" title="Close details">✕</button>
+        </div>
+        <div class="drawer-profile-summary">
+          <div class="drawer-avatar" id="drawerAvatar">PJ</div>
+          <div class="drawer-user-info">
+            <h2 id="drawerName">Pooja Joshi</h2>
+            <div class="drawer-tags-row">
+              <span class="category-badge" id="drawerCategory">College</span>
+              <button class="drawer-fav-btn" id="drawerFavToggleBtn" title="Toggle favorite">
+                <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span id="drawerFavText">Favorite</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="drawer-quick-actions">
+        <a id="drawerCallLink" href="tel:" class="quick-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          Call
+        </a>
+        <a id="drawerEmailLink" href="mailto:" class="quick-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          Email
+        </a>
+        <a id="drawerMapLink" href="https://maps.google.com" target="_blank" rel="noopener" class="quick-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Maps
+        </a>
+        <button id="drawerCopyBtn" class="quick-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copy
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="info-group">
+          <div class="info-label">Phone Number</div>
+          <div class="info-value-row">
+            <span class="info-value bold" id="drawerPhone">+91 00000 00000</span>
+            <button class="copy-inline-btn" id="copyPhoneBtn" title="Copy Phone">Copy</button>
+          </div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">Email Address</div>
+          <div class="info-value-row">
+            <span class="info-value" id="drawerEmail">user@example.com</span>
+            <button class="copy-inline-btn" id="copyEmailBtn" title="Copy Email">Copy</button>
+          </div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">Structured Location Details</div>
+          <div class="location-details-box">
+            <div class="loc-row"><span class="loc-key">Street / Flat:</span> <span id="drawerStreet" class="loc-val">—</span></div>
+            <div class="loc-row"><span class="loc-key">Area:</span> <span id="drawerArea" class="loc-val">—</span></div>
+            <div class="loc-row"><span class="loc-key">City:</span> <span id="drawerCity" class="loc-val">—</span></div>
+            <div class="loc-row"><span class="loc-key">State & PIN:</span> <span id="drawerStatePin" class="loc-val">—</span></div>
+            <div class="loc-row"><span class="loc-key">Country:</span> <span id="drawerCountry" class="loc-val">India</span></div>
+          </div>
+        </div>
+
+        <div class="info-group" id="drawerNotesGroup">
+          <div class="info-label">Notes</div>
+          <div class="notes-display-box" id="drawerNotes">No additional notes.</div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">Record Information</div>
+          <div class="record-meta-text">
+            <span>Created: <strong id="drawerCreated">2026-08-28</strong></span>
+            <span id="drawerUpdatedWrap">Last modified: <strong id="drawerUpdated">—</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button class="btn btn-outline" id="drawerEditBtn">Edit Contact</button>
+        <button class="btn btn-danger-outline" id="drawerDeleteBtn">Delete Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Contact -->
+  <div id="contactFormModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Contact</h2>
+        <button class="modal-close-btn" id="closeFormModalBtn">✕</button>
+      </div>
+      <form id="contactForm" novalidate>
+        <input type="hidden" id="formContactId" value="">
+
+        <div class="form-body-grid">
+          <!-- Name fields -->
+          <div class="form-group">
+            <label for="formFirstName">First Name <span class="required">*</span></label>
+            <input type="text" id="formFirstName" class="form-input" required placeholder="e.g. Pooja">
+            <span class="field-error" id="firstNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="formLastName">Last Name</label>
+            <input type="text" id="formLastName" class="form-input" placeholder="e.g. Joshi">
+          </div>
+
+          <!-- Contact fields -->
+          <div class="form-group">
+            <label for="formPhone">Phone Number <span class="required">*</span></label>
+            <input type="tel" id="formPhone" class="form-input" required placeholder="e.g. +91 8362950628">
+            <span class="field-error" id="phoneError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="formEmail">Email Address</label>
+            <input type="email" id="formEmail" class="form-input" placeholder="e.g. pooja.joshi@gmail.com">
+            <span class="field-error" id="emailError"></span>
+          </div>
+
+          <!-- Category & Favorite -->
+          <div class="form-group">
+            <label for="formCategory">Category</label>
+            <select id="formCategory" class="form-input form-select">
+              {% for cat in categories %}
+              <option value="{{ cat }}">{{ cat }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group checkbox-cell">
+            <label class="custom-checkbox-label" for="formFavorite">
+              <input type="checkbox" id="formFavorite">
+              <span>⭐ Mark as Favorite</span>
+            </label>
+          </div>
+
+          <!-- Location breakdown -->
+          <div class="form-group full-width">
+            <label for="formAddress">Street / Flat / Society</label>
+            <input type="text" id="formAddress" class="form-input" placeholder="e.g. Flat 45, Om Heights">
+          </div>
+
+          <div class="form-group">
+            <label for="formArea">Area / Locality</label>
+            <input type="text" id="formArea" class="form-input" placeholder="e.g. Kothrud">
+          </div>
+
+          <div class="form-group">
+            <label for="formCity">City</label>
+            <input type="text" id="formCity" class="form-input" placeholder="e.g. Pune">
+          </div>
+
+          <div class="form-group">
+            <label for="formState">State</label>
+            <input type="text" id="formState" class="form-input" placeholder="e.g. Maharashtra">
+          </div>
+
+          <div class="form-group">
+            <label for="formPincode">PIN Code</label>
+            <input type="text" id="formPincode" class="form-input" placeholder="e.g. 411038">
+          </div>
+
+          <div class="form-group full-width">
+            <label for="formNotes">Notes</label>
+            <textarea id="formNotes" class="form-input form-textarea" rows="2" placeholder="Optional notes..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelFormModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveContactBtn">Save Contact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Delete Confirmation -->
+  <div id="deleteModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2>Delete Contact</h2>
+        <button class="modal-close-btn" id="closeDeleteModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete <strong id="deleteContactName">this contact</strong>?</p>
+        <p class="text-secondary small-text">This will permanently remove the contact entry from the directory.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelDeleteModalBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Import CSV / JSON -->
+  <div id="importModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2>Import Contacts</h2>
+        <button class="modal-close-btn" id="closeImportModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="upload-box" id="dropzone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+          </svg>
+          <p><strong>Click to choose file</strong> or drag and drop</p>
+          <span class="upload-hint">Upload contacts.csv or .json file</span>
+          <input type="file" id="importFileInput" accept=".csv,.json" style="display:none;">
+        </div>
+        <div id="selectedFileInfo" class="file-picked-row" style="display:none;">
+          <span id="selectedFileName">contacts.csv</span>
+          <button type="button" id="removeSelectedFileBtn" class="remove-file-btn">✕</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelImportModalBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmImportBtn" disabled>Upload & Import</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-tray" aria-live="polite"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
